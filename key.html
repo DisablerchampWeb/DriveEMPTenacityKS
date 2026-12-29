@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenacity Keysystem</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#ececf5;font-family:system-ui,sans-serif}
+  main{width:min(90vw,400px);padding:28px;border-radius:14px;border:2px solid transparent;text-align:center;
+       background:linear-gradient(#111118,#111118) padding-box,linear-gradient(135deg,#8a5cf6,#2dd4bf) border-box}
+  h1{margin:0 0 4px;font-size:22px;background:linear-gradient(90deg,#8a5cf6,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{color:#9696aa;font-size:13px}
+  code{display:block;margin:18px 0;padding:12px;border-radius:8px;background:#1c1c26;word-break:break-all}
+  button{width:100%;padding:12px;border:0;border-radius:8px;background:linear-gradient(90deg,#8a5cf6,#14a091);color:#fff;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tenacity Keysystem</h1>
+  <p>Drive EMP · your key lasts 12 hours</p>
+  <code id="key"></code>
+  <button id="copy" type="button">Copy key</button>
+</main>
+<script>
+  const key = new URLSearchParams(location.search).get("key");
+  const out = document.getElementById("key");
+  const copy = document.getElementById("copy");
+  out.textContent = key || "No key here. Use the Get Key button in the script.";
+  copy.hidden = !key;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(key);
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Select the key and copy it";
+    }
+  };
+</script>
+</body>
+</html>
