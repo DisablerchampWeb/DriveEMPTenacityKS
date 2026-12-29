@@ -1,5 +1,5 @@
 local CONFIG = {
-    WorkerUrl = "",   -- unset until deployed, e.g. https://driveemp-ks.<subdomain>.workers.dev
+    WorkerUrl = "https://driveemp-ks.disablerchampgithub.workers.dev",
     KeyLink   = "https://work.ink/3gDJ/driving-empire-tenacity-hub-ks",
     KeyFile   = "DriveEMPTHkey.txt",
 }
