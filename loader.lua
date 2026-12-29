@@ -1,6 +1,6 @@
 local CONFIG = {
     WorkerUrl = "",   -- unset until deployed, e.g. https://driveemp-ks.<subdomain>.workers.dev
-    KeyLink   = "https://work.ink/3gDJ/driving-empire-tenacity-hub-ks",   -- unset until you create the Work.ink link
+    KeyLink   = "https://work.ink/3gDJ/driving-empire-tenacity-hub-ks",
     KeyFile   = "DriveEMPTHkey.txt",
 }
 
@@ -210,7 +210,7 @@ local function tryKey(raw)
         if delfile and isfile and isfile(CONFIG.KeyFile) and readSavedKey() == key then
             pcall(delfile, CONFIG.KeyFile)
         end
-        return setStatus("Key is invalid or expired. Get a new one.", RED)
+        return setStatus("Key is invalid. Get a new one.", RED)
     end
     if res.StatusCode ~= 200 or type(res.Body) ~= "string" or res.Body == "" then
         return setStatus("Server error " .. tostring(res.StatusCode) .. ": "
